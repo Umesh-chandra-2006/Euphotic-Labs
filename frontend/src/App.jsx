@@ -55,7 +55,7 @@ function App() {
   // Setup WebSocket connection
   const connectWebSocket = () => {
     console.log('Connecting to WebSocket server...');
-    const ws = new WebSocket('ws://localhost:5000');
+    const ws = new WebSocket('ws://localhost:5000/ws');
     wsRef.current = ws;
 
     ws.onopen = () => {
@@ -319,7 +319,7 @@ function App() {
               fontSize: '0.75rem',
               wordBreak: 'break-all'
             }}>
-              node backend/scratch/test_db_update.js
+              python backend/scratch/test_db_update.py
             </code>
           </div>
         </section>

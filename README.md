@@ -1,13 +1,13 @@
 # Dish Management Dashboard with Real-Time Sync
 
-A full-stack web application to display and manage dish information, featuring a MongoDB database, an Express REST API backend, live WebSocket synchronization, and a premium React-based admin dashboard.
+A full-stack web application to display and manage dish information, featuring a MongoDB database, a Python FastAPI REST API backend, live WebSocket synchronization, and a premium React-based admin dashboard.
 
 ## Features
 
 1. **MongoDB Integration**: Stores dish information (`dishId`, `dishName`, `imageUrl`, and `isPublished`).
-2. **REST API**:
+2. **REST API (Python FastAPI)**:
    - `GET /api/dishes`: Fetches all dishes sorted by ID.
-   - `POST /api/dishes/:dishId/toggle`: Toggles the `isPublished` status.
+   - `POST /api/dishes/{dishId}/toggle`: Toggles the `isPublished` status.
 3. **Admin Dashboard (React + Vite)**:
    - High-fidelity dark mode user interface.
    - Live WebSocket connection status indicator.
@@ -19,7 +19,8 @@ A full-stack web application to display and manage dish information, featuring a
 
 ## Prerequisites
 
-- **Node.js** (v18 or higher)
+- **Python** (v3.9 or higher)
+- **Node.js** (v18 or higher, required for running the React dev server)
 - **MongoDB** (Running locally on the standard port `27017`)
 
 ## Project Structure
@@ -27,12 +28,11 @@ A full-stack web application to display and manage dish information, featuring a
 ```
 Euphotic-Labs/
 ├── backend/
-│   ├── database/
-│   │   └── db.js            # Mongoose models and connection
+│   ├── database.py          # MongoDB seeding & connection
+│   ├── main.py              # FastAPI server & WebSocket watcher
 │   ├── scratch/
-│   │   └── test_db_update.js # Direct DB update test script
-│   ├── package.json         # Backend dependencies
-│   └── server.js            # Express & WebSockets server + DB Watcher
+│   │   └── test_db_update.py # Direct DB update Python script
+│   └── requirements.txt     # Python backend dependencies
 ├── frontend/
 │   ├── src/
 │   │   ├── App.jsx          # React app entry
@@ -49,7 +49,7 @@ Euphotic-Labs/
 
 ### 1. Install Dependencies
 
-You can install dependencies for the root, backend, and frontend with a single command from the project root:
+You can install dependencies for both the frontend (npm) and backend (pip) with a single command from the project root:
 
 ```bash
 npm run install-all
@@ -57,7 +57,7 @@ npm run install-all
 
 ### 2. Start the Servers
 
-Start both the backend Express server and frontend React Vite dev server concurrently by running:
+Start both the backend FastAPI server and frontend React Vite dev server concurrently by running:
 
 ```bash
 npm run dev
@@ -78,7 +78,7 @@ The application will be available at:
 1. Keep the frontend dashboard open in your browser.
 2. Run the simulation script directly from a new terminal window:
    ```bash
-   node backend/scratch/test_db_update.js
+   python backend/scratch/test_db_update.py
    ```
 3. Observe the console output showing a direct update in MongoDB.
 4. Watch the dashboard; the target dish will immediately toggle, highlight itself with a flashing green border, and trigger a sync toast notification!

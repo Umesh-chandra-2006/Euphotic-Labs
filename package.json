@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "description": "Dish management dashboard with real-time updates using MongoDB, Node.js Express, WebSockets, and React.",
   "scripts": {
-    "install-all": "npm install --legacy-peer-deps && npm --prefix backend install --legacy-peer-deps && npm --prefix frontend install --legacy-peer-deps",
-    "backend": "npm --prefix backend run dev",
+    "install-all": "npm install --legacy-peer-deps && npm --prefix frontend install --legacy-peer-deps && pip install -r backend/requirements.txt",
+    "backend": "python -u backend/main.py",
     "frontend": "npm --prefix frontend run dev",
     "dev": "concurrently \"npm run backend\" \"npm run frontend\""
   },

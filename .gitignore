@@ -4,3 +4,5 @@ dist/
 .DS_Store
 *.log
 backend/database/dishes_db.json
+__pycache__/
+*.pyc
